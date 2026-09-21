@@ -29,18 +29,39 @@ def enforce_supported_frappe_version():
 
 
 def after_install():
-	seed_default_rules()
+	try:
+		seed_default_rules()
+	except Exception:
+		frappe.log_error(frappe.get_traceback(), "Setup Intelligence: after_install seed_default_rules")
 
 
 def after_migrate():
-	# idempotent
-	seed_default_rules()
+	# Never fail site migrate/provisioning because of seed drift (e.g. custom field
+	# supporting_attachment present in meta before MySQL column exists).
+	try:
+		_sync_rule_table_schema()
+		seed_default_rules()
+	except Exception:
+		frappe.log_error(frappe.get_traceback(), "Setup Intelligence: after_migrate seed_default_rules")
+
+
+def _sync_rule_table_schema() -> None:
+	"""Ensure Setup Intelligence Rule DB columns match meta before seed save."""
+	if not frappe.db.exists("DocType", "Setup Intelligence Rule"):
+		return
+	try:
+		frappe.db.updatedb("Setup Intelligence Rule")
+		frappe.clear_cache(doctype="Setup Intelligence Rule")
+	except Exception:
+		frappe.log_error(frappe.get_traceback(), "Setup Intelligence: updatedb Setup Intelligence Rule")
 
 
 def seed_default_rules():
 	"""Seed a minimal, high-value rule set (idempotent)."""
 	if not _ensure_rule_doctype_ready():
 		return
+
+	_sync_rule_table_schema()
 
 	rules = [
 		{
@@ -154,14 +175,42 @@ def seed_default_rules():
 			if not doc:
 				continue
 			doc.update(r)
-			doc.save(ignore_permissions=True)
+			try:
+				doc.save(ignore_permissions=True)
+			except Exception:
+				frappe.db.rollback()
+				_sync_rule_table_schema()
+				doc = _safe_get_doc("Setup Intelligence Rule", existing)
+				if not doc:
+					continue
+				doc.update(r)
+				try:
+					doc.save(ignore_permissions=True)
+				except Exception:
+					frappe.log_error(frappe.get_traceback(), "Setup Intelligence: rule save skipped")
+					continue
 		else:
 			doc = _safe_get_doc({"doctype": "Setup Intelligence Rule", **r})
 			if not doc:
 				continue
-			doc.insert(ignore_permissions=True)
+			try:
+				doc.insert(ignore_permissions=True)
+			except Exception:
+				frappe.db.rollback()
+				_sync_rule_table_schema()
+				doc = _safe_get_doc({"doctype": "Setup Intelligence Rule", **r})
+				if not doc:
+					continue
+				try:
+					doc.insert(ignore_permissions=True)
+				except Exception:
+					frappe.log_error(frappe.get_traceback(), "Setup Intelligence: rule insert skipped")
+					continue
 
-	seed_activity_rule_packs()
+	try:
+		seed_activity_rule_packs()
+	except Exception:
+		frappe.log_error(frappe.get_traceback(), "Setup Intelligence: seed_activity_rule_packs")
 
 
 ACTIVITY_RULE_PACKS: dict[str, list[dict]] = {
