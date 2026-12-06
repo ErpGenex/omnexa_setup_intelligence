@@ -1,0 +1,21 @@
+{
+ "action": "Go to Page",
+ "action_label": "Open workspace",
+ "creation": "2026-12-05 23:16:26.710490",
+ "description": "Return here for shortcuts, charts, and lists for **Setup Intelligence**.",
+ "docstatus": 0,
+ "doctype": "Onboarding Step",
+ "idx": 0,
+ "is_complete": 0,
+ "is_single": 0,
+ "is_skipped": 0,
+ "modified": "2026-12-06 15:30:25.455333",
+ "modified_by": "Administrator",
+ "name": "ERPGENEX-WS-setup_intelligence-home",
+ "owner": "Administrator",
+ "path": "Workspaces/Setup Intelligence",
+ "show_form_tour": 0,
+ "show_full_form": 0,
+ "title": "Explore this workspace",
+ "validate_action": 1
+}

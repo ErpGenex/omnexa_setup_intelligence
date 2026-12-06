@@ -1,0 +1,41 @@
+{
+ "allow_roles": [
+  {
+   "role": "Desk User"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "creation": "2026-12-05 23:16:26.720013",
+ "docstatus": 0,
+ "doctype": "Module Onboarding",
+ "documentation_url": "https://frappe.io/framework",
+ "idx": 0,
+ "is_complete": 0,
+ "modified": "2026-12-06 15:30:25.471989",
+ "modified_by": "Administrator",
+ "module": "Omnexa Setup Intelligence",
+ "name": "ERPGENEX \u2014 Setup Intelligence",
+ "owner": "Administrator",
+ "steps": [
+  {
+   "step": "ERPGENEX-WS-setup_intelligence-01-setup_intelligence_rule"
+  },
+  {
+   "step": "ERPGENEX-WS-setup_intelligence-02-page-si_executive_dashboard"
+  },
+  {
+   "step": "ERPGENEX-WS-setup_intelligence-03-report-omnexa_setup_intelligence_activity_register"
+  },
+  {
+   "step": "ERPGENEX-WS-setup_intelligence-04-report-omnexa_setup_intelligence_compliance_snapshot"
+  },
+  {
+   "step": "ERPGENEX-WS-setup_intelligence-home"
+  }
+ ],
+ "subtitle": "Guided setup for this workspace.",
+ "success_message": "You are ready to work in Setup Intelligence.",
+ "title": "Setup Intelligence"
+}
