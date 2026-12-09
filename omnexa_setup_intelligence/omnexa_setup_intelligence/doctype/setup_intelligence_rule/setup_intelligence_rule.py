@@ -6,9 +6,13 @@ from __future__ import annotations
 import frappe
 from frappe import _
 from frappe.model.document import Document
+from omnexa_accounting.utils.enterprise_codes import ensure_invoice_name
 
 
 class SetupIntelligenceRule(Document):
+
+	def autoname(self):
+		ensure_invoice_name(self, prefix="SIR-", digits=5)
 	"""Rule document (data only). Evaluation is done by the engine service."""
 
 	def validate(self):
