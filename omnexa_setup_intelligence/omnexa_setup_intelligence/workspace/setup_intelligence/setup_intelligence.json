@@ -1,0 +1,77 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"erpgenex-onboarding\", \"type\": \"onboarding\", \"data\": {\"onboarding_name\": \"ERPGENEX \\u2014 Setup Intelligence\", \"col\": 12}}, {\"id\": \"setup-intelligence-h\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Setup Intelligence</b></span>\", \"col\": 12}}, {\"id\": \"setup-intelligence-ops\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Operations</b></span>\", \"col\": 12}}, {\"id\": \"setup-intelligence-op0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Setup Intelligence Rule\", \"col\": 4}}, {\"id\": \"setup-intelligence-op1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Executive Dashboard\", \"col\": 4}}, {\"id\": \"setup-intelligence-rpt\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Reports</b></span>\", \"col\": 12}}, {\"id\": \"setup-intelligence-rp0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Omnexa Setup Intelligence Activity Register\", \"col\": 4}}, {\"id\": \"setup-intelligence-rp1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Omnexa Setup Intelligence Compliance Snapshot\", \"col\": 4}}, {\"id\": \"setup-intelligence-rp2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Omnexa Setup Intelligence Document Summary\", \"col\": 4}}, {\"id\": \"setup-intelligence-kpi\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>KPIs</b></span>\", \"col\": 12}}, {\"id\": \"setup-intelligence-nc0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Setup Intelligence Rule\", \"col\": 4}}, {\"id\": \"setup-intelligence-chr\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Charts</b></span>\", \"col\": 12}}]",
+ "creation": "2026-12-05 22:42:21.534827",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "hide_custom": 0,
+ "icon": "setting-gear",
+ "idx": 0,
+ "indicator_color": "green",
+ "is_hidden": 0,
+ "label": "Setup Intelligence",
+ "links": [],
+ "modified": "2026-12-14 08:12:56.814070",
+ "modified_by": "Administrator",
+ "module": "Omnexa Setup Intelligence",
+ "name": "Setup Intelligence",
+ "number_cards": [
+  {
+   "label": "Setup Intelligence Rule",
+   "number_card_name": "Setup Intelligence Rule"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "Settings",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 50.0,
+ "shortcuts": [
+  {
+   "color": "Cyan",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Setup Intelligence Rule",
+   "link_to": "Setup Intelligence Rule",
+   "type": "DocType"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "icon": "es-line-filetype",
+   "label": "Executive Dashboard",
+   "link_to": "si-executive-dashboard",
+   "type": "Page"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "",
+   "icon": "es-line-reports",
+   "label": "Omnexa Setup Intelligence Activity Register",
+   "link_to": "Omnexa Setup Intelligence Activity Register",
+   "report_ref_doctype": "Setup Intelligence Rule",
+   "type": "Report"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "",
+   "icon": "es-line-reports",
+   "label": "Omnexa Setup Intelligence Compliance Snapshot",
+   "link_to": "Omnexa Setup Intelligence Compliance Snapshot",
+   "report_ref_doctype": "Setup Intelligence Rule",
+   "type": "Report"
+  },
+  {
+   "color": "Green",
+   "doc_view": "",
+   "icon": "es-line-reports",
+   "label": "Omnexa Setup Intelligence Document Summary",
+   "link_to": "Omnexa Setup Intelligence Document Summary",
+   "report_ref_doctype": "Setup Intelligence Rule",
+   "type": "Report"
+  }
+ ],
+ "title": "Setup Intelligence"
+}
